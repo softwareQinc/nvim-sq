@@ -35,7 +35,6 @@ return {
          ---@param opts table
          function(_, opts)
             require("crates").setup(opts)
-
             local grp = vim.api.nvim_create_augroup("Crates", { clear = true })
             vim.api.nvim_create_autocmd("FileType", {
                group = grp,
@@ -50,7 +49,6 @@ return {
                      then
                         return
                      end
-
                      -- Buffer-local keymaps
                      local keymaps = require("core.keymaps")
                      local util = require("core.util")
