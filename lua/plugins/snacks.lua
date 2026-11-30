@@ -11,6 +11,6 @@ return {
          right = { "git" }, -- Git change indicators on the right
       },
       -- Delete buffers without disrupting the window layout
-      bufdelete = { enabled = true },
+      bufdelete = {},
    },
 }
