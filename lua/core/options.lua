@@ -13,7 +13,7 @@ M = {
       number = true,
       relativenumber = true,
 
-      signcolumn = "yes:1",
+      signcolumn = "yes",
 
       hlsearch = true,
       showmode = true,

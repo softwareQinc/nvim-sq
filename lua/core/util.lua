@@ -133,8 +133,7 @@ function M.smart_bd()
    end
 
    -- All other buffers
-   local bd = require("bufdelete")
-   bd.bufdelete()
+   require("snacks").bufdelete()
 end
 
 --- Returns current local time as a `TimeOfDay` table

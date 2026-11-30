@@ -176,6 +176,7 @@ vim.api.nvim_create_autocmd({ "BufReadPre", "FileReadPre" }, {
    desc = "Disable swap and shada files while editing GnuPG-encrypted files",
    callback = function()
       vim.opt_local.swapfile = false
+      vim.opt_local.undofile = false
       vim.opt.shada = ""
    end,
 })

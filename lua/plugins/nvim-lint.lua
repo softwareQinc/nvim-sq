@@ -1,10 +1,11 @@
 ---@type LazyPluginSpec
 return {
    "mfussenegger/nvim-lint",
-   event = "BufReadPost",
+   event = { "BufNewFile", "BufReadPost" },
    config = function()
       require("lint").linters_by_ft = {
          bash = { "shellcheck" },
+         sh = { "shellcheck" },
          cmake = { "cmakelint" },
       }
       local grp = vim.api.nvim_create_augroup("Nvim-lint", { clear = true })

@@ -29,22 +29,28 @@ return {
    -- Rust crates.io dependency management
    {
       "saecki/crates.nvim",
-      ft = { "rust", "toml" },
+      event = { "BufRead Cargo.toml", "BufNewFile Cargo.toml" },
       config =
          ---@param _ LazyPlugin
          ---@param opts table
          function(_, opts)
-            local crates = require("crates")
-            crates.setup(opts)
-            crates.show()
+            require("crates").setup(opts)
+
             local grp = vim.api.nvim_create_augroup("Crates", { clear = true })
             vim.api.nvim_create_autocmd("FileType", {
                group = grp,
-               pattern = { "rust", "toml" },
+               pattern = "toml",
                desc = "Keymaps Rust crates.nvim (buffer-local)",
                callback =
                   ---@param ev vim.api.keyset.create_autocmd.callback_args
                   function(ev)
+                     if
+                        vim.fs.basename(vim.api.nvim_buf_get_name(ev.buf))
+                        ~= "Cargo.toml"
+                     then
+                        return
+                     end
+
                      -- Buffer-local keymaps
                      local keymaps = require("core.keymaps")
                      local util = require("core.util")
