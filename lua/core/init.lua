@@ -27,8 +27,6 @@ require("core.autocmds")
 
 ------------------------------------------------------------------------------
 -- Miscellaneous
-local state = require("core.state")
-
 -- Enable native Undotree
 vim.cmd.packadd("nvim.undotree")
 
@@ -47,22 +45,6 @@ vim.cmd.packadd("nvim.undotree")
 --       },
 --    },
 -- })
-
--- Enable Hardtime.nvim hardtime mode at startup if
--- `state.hardtime_enabled_at_startup` is true
--- To modify the `state.hardtime_enabled_at_startup` flag, edit its table
--- entry in `lua/core/state.lua`
--- See the `M.hardtime` table in `lua/core/keymaps.lua` for keymaps/settings
--- TODO: Eliminate defer_fn() once it is no longer necessary
-if state.hardtime_enabled_at_startup then
-   vim.defer_fn(function()
-      vim.cmd.Hardtime("enable")
-   end, 1000)
-else
-   vim.defer_fn(function()
-      vim.cmd.Hardtime("disable")
-   end, 1000)
-end
 
 -- Define the keymap to toggle transparent background. This is enabled if the
 -- `state.background_transparency_enabled_at_startup` flag is true.
