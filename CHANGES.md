@@ -10,8 +10,9 @@
 
 - Added [snacks.nvim](https://github.com/folke/snacks.nvim)
 - Replaced [bufdelete.nvim](https://github.com/famiu/bufdelete.nvim) with
-  its [snacks.nvim](https://github.com/folke/snacks.nvim) counterpart, as the
-  former is no longer actively maintained
+  its
+  [snacks.nvim counterpart](https://github.com/folke/snacks.nvim/blob/main/docs/bufdelete.md),
+  as the former is no longer actively maintained
 
 ### Key mappings
 
