@@ -12,6 +12,10 @@ return {
          callback =
             ---@param ev vim.api.keyset.create_autocmd.callback_args
             function(ev)
+               local client = vim.lsp.get_client_by_id(ev.data.client_id)
+               if not client or client.name ~= "hls" then
+                  return
+               end
                -- Buffer-local keymaps
                local keymaps = require("core.keymaps")
                local util = require("core.util")

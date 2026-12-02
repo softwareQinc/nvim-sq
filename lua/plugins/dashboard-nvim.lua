@@ -22,18 +22,22 @@ return {
                   key = "q",
                },
                {
-                  desc = " Files",
+                  desc = " Files",
                   group = "Label",
-                  action = function()
-                     require("fzf-lua").files()
-                  end,
+                  action = "FzfLua files",
                   key = "f",
                },
                {
-                  desc = "󰊳 Update",
+                  desc = "󰒲 Lazy",
                   group = "@property",
-                  action = "Lazy update",
-                  key = "u",
+                  action = "Lazy",
+                  key = "l",
+               },
+               {
+                  desc = " Mason",
+                  group = "DiagnosticHint",
+                  action = "Mason",
+                  key = "m",
                },
             },
             project = { enable = true, limit = 5 },

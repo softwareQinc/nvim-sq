@@ -100,7 +100,6 @@ function M.smart_bd()
    -- Keys are tables of the form {buf_ft, [OPTIONAL buf_bt]}
    local buf_cmds = {
       [{ "Outline" }] = close_Cwc,
-      [{ "chatgpt-input" }] = close_Cwc,
       [{ "diff" }] = close_Cwc,
       [{ "fugitive" }] = close_Cwc,
       [{ "fugitiveblame" }] = close_Cwc,
@@ -133,8 +132,7 @@ function M.smart_bd()
    end
 
    -- All other buffers
-   local bd = require("bufdelete")
-   bd.bufdelete()
+   require("snacks").bufdelete()
 end
 
 --- Returns current local time as a `TimeOfDay` table
@@ -346,16 +344,19 @@ end
 ---@return string[] A table containing the file paths of valid open buffers
 function M.get_buffer_paths()
    local search_paths = {}
+
    for _, bufnr in ipairs(vim.api.nvim_list_bufs()) do
-      -- Check if the buffer is listed (open in bufferline/manager)
-      if vim.fn.buflisted(bufnr) == 1 then
+      -- Only consider listed, regular file buffers
+      if vim.bo[bufnr].buflisted and vim.bo[bufnr].buftype == "" then
          local name = vim.api.nvim_buf_get_name(bufnr)
-         -- Ensure it has a name and the file actually exists on disk
+
+         -- Ensure the file has a name and is readable
          if name ~= "" and vim.fn.filereadable(name) == 1 then
             table.insert(search_paths, name)
          end
       end
    end
+
    return search_paths
 end
 

@@ -21,6 +21,26 @@
 
 ---
 
+## nvim-sq 4.0 - 1 December 2026
+
+### Features
+
+- UI improvements
+
+### Plugins
+
+- Added [snacks.nvim](https://github.com/folke/snacks.nvim)
+- Replaced [bufdelete.nvim](https://github.com/famiu/bufdelete.nvim) with
+  its
+  [snacks.nvim counterpart](https://github.com/folke/snacks.nvim/blob/main/docs/bufdelete.md),
+  as the former is no longer actively maintained
+
+### Key mappings
+
+- None
+
+---
+
 ## nvim-sq 3.7 - 27 November 2026
 
 ### Features

@@ -357,18 +357,19 @@ M.harpoon = {
             local harpoon = require("harpoon")
             local list = harpoon:list()
             local items = {}
-
             for index, item in ipairs(list.items) do
                local value = item.value or item.context and item.context.value
                if value and value ~= "" then
                   table.insert(items, ("%d: %s"):format(index, value))
                end
             end
-
             require("fzf-lua").fzf_exec(items, {
                prompt = "Harpoon> ",
                actions = {
                   ["default"] = function(selected)
+                     if not selected[1] then
+                        return
+                     end
                      local index = tonumber(selected[1]:match("^(%d+):"))
                      if index then
                         list:select(index)
@@ -745,8 +746,7 @@ M.fzflua = {
                )
                return
             end
-            require("fzf-lua").grep({
-               search = vim.fn.expand("<cword>"),
+            require("fzf-lua").grep_cword({
                search_paths = search_paths,
             })
          end,
