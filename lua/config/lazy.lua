@@ -40,4 +40,11 @@ require("lazy").setup({
    ui = {
       border = "rounded",
    },
+   -- Use the native directory browser on Neovim 0.13+
+   performance = {
+      rtp = {
+         disabled_plugins = vim.fn.has("nvim-0.13") == 1 and { "netrwPlugin" }
+            or {},
+      },
+   },
 })

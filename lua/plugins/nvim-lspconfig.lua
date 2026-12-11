@@ -13,18 +13,6 @@ return {
          capabilities = require("blink.cmp").get_lsp_capabilities(),
       })
 
-      -- Enable all servers discovered from `after/lsp`, except those managed
-      -- elsewhere
-      local excluded = {
-         -- Managed by rustaceanvim (see `lua/plugins/rust.lua`)
-         rust_analyzer = true,
-      }
-      for _, server in ipairs(util.get_lsp_server_names()) do
-         if not excluded[server] then
-            vim.lsp.enable(server)
-         end
-      end
-
       -- Additional settings
       local grp = vim.api.nvim_create_augroup("NvimLspAttach", { clear = true })
       vim.api.nvim_create_autocmd("LspAttach", {
@@ -66,5 +54,17 @@ return {
                end
             end,
       })
+
+      -- Enable all servers discovered from `after/lsp`, except those managed
+      -- elsewhere
+      local excluded = {
+         -- Managed by rustaceanvim (see `lua/plugins/rust.lua`)
+         rust_analyzer = true,
+      }
+      for _, server in ipairs(util.get_lsp_server_names()) do
+         if not excluded[server] then
+            vim.lsp.enable(server)
+         end
+      end
    end,
 }

@@ -47,6 +47,13 @@ functionality.
     sudo apt install curl
     ```
 
+- [**`fzf`**](https://github.com/junegunn/fzf)
+  Required by [fzf-lua](https://github.com/ibhagwan/fzf-lua) for fuzzy finding.
+  - **macOS**
+    ```shell
+    brew install fzf
+    ```
+
 - [**`lazygit`**](https://github.com/jesseduffield/lazygit)
   Required by [lazygit.nvim](https://github.com/kdheepak/lazygit.nvim).
   - **macOS**
@@ -66,6 +73,7 @@ functionality.
   and manage various language servers, linters, formatters, and other
   development tools.
   - **macOS**
+
     ```shell
     brew install node
     ```

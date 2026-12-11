@@ -22,18 +22,22 @@ return {
                   key = "q",
                },
                {
-                  desc = " Files",
+                  desc = " Files",
                   group = "Label",
-                  action = function()
-                     require("fzf-lua").files()
-                  end,
+                  action = "FzfLua files",
                   key = "f",
                },
                {
-                  desc = "󰊳 Update",
+                  desc = "󰒲 Lazy",
                   group = "@property",
-                  action = "Lazy update",
-                  key = "u",
+                  action = "Lazy",
+                  key = "l",
+               },
+               {
+                  desc = " Mason",
+                  group = "DiagnosticHint",
+                  action = "Mason",
+                  key = "m",
                },
             },
             project = { enable = true, limit = 5 },
@@ -49,11 +53,10 @@ return {
       -- Hide end-of-buffer `~` markers in the Dashboard buffer to avoid a
       -- brief flash on startup
       vim.api.nvim_create_autocmd("FileType", {
-         pattern = "dashboard",
+         pattern = { "dashboard" },
          callback = function()
-            vim.opt_local.fillchars:append({
-               eob = " ",
-            })
+            vim.opt_local.fillchars:append("eob: ")
+            require("core.util").undo_ftplugin("setlocal fillchars<")
          end,
       })
    end,

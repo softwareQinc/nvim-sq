@@ -1,6 +1,7 @@
 ---@type LazyPluginSpec
 return {
    "hat0uma/csvview.nvim",
+   cmd = { "CsvViewEnable", "CsvViewDisable", "CsvViewToggle" },
    ---@module "csvview"
    ---@type CsvView.Options
    opts = {
@@ -21,5 +22,4 @@ return {
          jump_prev_row = { "<S-Enter>", mode = { "n", "v" } },
       },
    },
-   cmd = { "CsvViewEnable", "CsvViewDisable", "CsvViewToggle" },
 }

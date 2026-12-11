@@ -6,6 +6,9 @@ return {
    ---@type fzf-lua.Config|{}
    ---@diagnostic disable: missing-fields
    opts = {
+      files = {
+         hidden = false,
+      },
       keymap = {
          fzf = {
             -- Map <C-q> to select all items and press enter

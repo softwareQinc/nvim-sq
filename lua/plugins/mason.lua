@@ -39,8 +39,9 @@ return {
             ui = { border = "rounded" },
          })
 
-         ensure_mason_tools_installed(formatters)
-         ensure_mason_tools_installed(linters)
+         ensure_mason_tools_installed(
+            vim.list_extend(vim.deepcopy(formatters), linters)
+         )
       end,
    },
 
