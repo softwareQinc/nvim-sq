@@ -53,11 +53,10 @@ return {
       -- Hide end-of-buffer `~` markers in the Dashboard buffer to avoid a
       -- brief flash on startup
       vim.api.nvim_create_autocmd("FileType", {
-         pattern = "dashboard",
+         pattern = { "dashboard" },
          callback = function()
-            vim.opt_local.fillchars:append({
-               eob = " ",
-            })
+            vim.opt_local.fillchars:append("eob: ")
+            require("core.util").undo_ftplugin("setlocal fillchars<")
          end,
       })
    end,

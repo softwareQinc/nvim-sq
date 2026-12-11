@@ -93,35 +93,36 @@ function M.smart_bd()
       )
    end
 
-   local close_Cwc = 'execute "normal! \\<C-w>c"'
-   local close_bd = 'execute ":bd!"'
+   local close_smart = vim.fn.winnr("$") > 1 and "close" or "bdelete"
+   local close_force = "bdelete!"
 
    -- Special buffers
    -- Keys are tables of the form {buf_ft, [OPTIONAL buf_bt]}
    local buf_cmds = {
-      [{ "Outline" }] = close_Cwc,
-      [{ "chatgpt-input" }] = close_Cwc,
-      [{ "diff" }] = close_Cwc,
-      [{ "fugitive" }] = close_Cwc,
-      [{ "fugitiveblame" }] = close_Cwc,
-      [{ "git" }] = close_Cwc,
-      [{ "gitsigns-blame" }] = close_Cwc,
-      [{ "help" }] = close_Cwc,
-      [{ "man" }] = close_Cwc,
-      [{ "neo-tree" }] = close_Cwc,
-      [{ "netrw" }] = close_Cwc,
-      [{ "nvim-undotree" }] = close_Cwc,
-      [{ "orgagenda" }] = close_Cwc,
-      [{ "qf" }] = close_Cwc,
-      [{ "query" }] = close_Cwc,
-      [{ "trouble" }] = close_Cwc,
-      [{ "undotree" }] = close_Cwc,
+      [{ "Outline" }] = close_smart,
+      [{ "chatgpt-input" }] = close_smart,
+      [{ "diff" }] = close_smart,
+      [{ "directory" }] = close_smart,
+      [{ "fugitive" }] = close_smart,
+      [{ "fugitiveblame" }] = close_smart,
+      [{ "git" }] = close_smart,
+      [{ "gitsigns-blame" }] = close_smart,
+      [{ "help" }] = close_smart,
+      [{ "man" }] = close_smart,
+      [{ "neo-tree" }] = close_smart,
+      [{ "netrw" }] = close_smart,
+      [{ "nvim-undotree" }] = close_smart,
+      [{ "orgagenda" }] = close_smart,
+      [{ "qf" }] = close_smart,
+      [{ "query" }] = close_smart,
+      [{ "trouble" }] = close_smart,
+      [{ "undotree" }] = close_smart,
 
-      [{ "markdown", "nofile" }] = close_Cwc,
-      [{ "vim", "nofile" }] = close_Cwc,
+      [{ "markdown", "nofile" }] = close_smart,
+      [{ "vim", "nofile" }] = close_smart,
 
-      [{ "", "nofile" }] = close_bd,
-      [{ "", "terminal" }] = close_bd,
+      [{ "", "nofile" }] = close_force,
+      [{ "", "terminal" }] = close_force,
    }
    for buf, cmd in pairs(buf_cmds) do
       local selected = (buf[1] == buf_ft)
@@ -249,7 +250,6 @@ function M.lsp_diagnostics_level_3()
    vim.diagnostic.config(lsp_no_virtual_lines_text)
    local dl3 = {
       virtual_text = {
-         current_line = false,
          spacing = 1,
          -- prefix = "",
          format = M.diagnostic_format,
@@ -265,7 +265,6 @@ function M.lsp_diagnostics_level_4()
    vim.diagnostic.config(lsp_no_virtual_lines_text)
    local dl4 = {
       virtual_lines = {
-         current_line = false,
          format = M.diagnostic_format,
       },
       underline = true,
@@ -339,6 +338,13 @@ function M.get_lsp_server_names(dirs)
    local results = vim.tbl_keys(servers)
    table.sort(results)
    return results
+end
+
+--- Append commands to the current buffer's ftplugin cleanup
+---@param cmd string
+function M.undo_ftplugin(cmd)
+   local undo = vim.b.undo_ftplugin
+   vim.b.undo_ftplugin = (undo and undo ~= "") and (undo .. " | " .. cmd) or cmd
 end
 
 return M

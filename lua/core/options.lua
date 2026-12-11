@@ -5,9 +5,9 @@ local M = {}
 M = {
    opt = {
       expandtab = true,
-      shiftwidth = 4,
-      softtabstop = 4,
       tabstop = 4,
+      shiftwidth = 0, -- follow tabstop
+      softtabstop = -1, -- follow shiftwidth
 
       cursorline = true,
       number = true,
@@ -36,6 +36,7 @@ M = {
 
       termguicolors = true,
       undofile = true,
+      updatetime = 250,
 
       listchars = { -- special characters
          -- eol = "⏎",

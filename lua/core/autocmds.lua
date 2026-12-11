@@ -5,23 +5,21 @@ local generic_grp = vim.api.nvim_create_augroup("Generic", { clear = true })
 -- Highlights yanked text
 vim.api.nvim_create_autocmd("TextYankPost", {
    group = generic_grp,
-   pattern = { "*" },
    desc = "Highlights yanked text",
    callback = function()
-      vim.hl.on_yank({ timeout = 200 })
+      ---@diagnostic disable-next-line: deprecated
+      (vim.hl.hl_op or vim.hl.on_yank)({ timeout = 200 })
    end,
 })
 -- Set SignColumn color to background color, aesthetically nicer
 vim.api.nvim_create_autocmd({ "ColorScheme", "VimEnter" }, {
    group = generic_grp,
-   pattern = { "*" },
    desc = "Set SignColumn color to background color",
    command = "hi! link SignColumn Normal",
 })
 -- Cursor line in active buffer
 vim.api.nvim_create_autocmd({ "VimEnter", "WinEnter", "BufWinEnter" }, {
    group = generic_grp,
-   pattern = { "*" },
    desc = "Set cursorline/cursorlineopt in active buffer",
    callback = function()
       vim.opt_local.cursorlineopt = "both"
@@ -30,7 +28,6 @@ vim.api.nvim_create_autocmd({ "VimEnter", "WinEnter", "BufWinEnter" }, {
 -- Cursor line in inactive buffers
 vim.api.nvim_create_autocmd("WinLeave", {
    group = generic_grp,
-   pattern = { "*" },
    desc = "Set cursorline/cursorlineopt in inactive buffer",
    callback = function()
       vim.opt_local.cursorlineopt = "line"
@@ -57,7 +54,6 @@ local terminal_grp = vim.api.nvim_create_augroup("Terminal", { clear = true })
 -- Disable spell checking
 vim.api.nvim_create_autocmd("TermOpen", {
    group = terminal_grp,
-   pattern = { "*" },
    desc = "Disable spell checking in terminal windows",
    callback = function()
       vim.opt_local.spell = false
@@ -66,7 +62,6 @@ vim.api.nvim_create_autocmd("TermOpen", {
 -- Enter terminal windows in Insert mode
 vim.api.nvim_create_autocmd("TermOpen", {
    group = terminal_grp,
-   pattern = { "*" },
    desc = "Enter terminal windows in Insert mode",
    callback = function()
       -- Prevent nvim-dap-ui from switching to Insert mode, see
@@ -84,7 +79,6 @@ vim.api.nvim_create_autocmd("TermOpen", {
 -- Exit terminal windows without pressing any key
 -- vim.api.nvim_create_autocmd("TermClose", {
 --    group = terminal_grp,
---    pattern = { "*" },
 --    desc = "Exit terminal windows without pressing any key",
 --    command = "call feedkeys('q')",
 -- })

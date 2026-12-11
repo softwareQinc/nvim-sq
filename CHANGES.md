@@ -1,17 +1,23 @@
 # Changelog
 
-## nvim-sq 4.0 - 1 December 2026
+## nvim-sq 4.0 - 10 December 2026
 
 ### Features
 
+- Added support for Neovim 0.13's native Lua directory browser
+  [(dir.lua)](https://neovim.io/doc/user/plugins/#dir), retaining
+  [netrw](https://neovim.io/doc/user/plugins/#netrw) for earlier versions and
+  allowing it to be loaded on demand in Neovim 0.13 and later
+- Code refactoring
 - UI improvements
 
 ### Plugins
 
 - Added [snacks.nvim](https://github.com/folke/snacks.nvim)
 - Replaced [bufdelete.nvim](https://github.com/famiu/bufdelete.nvim) with
-  its [snacks.nvim](https://github.com/folke/snacks.nvim) counterpart, as the
-  former is no longer actively maintained
+  its
+  [snacks.nvim counterpart](https://github.com/folke/snacks.nvim/blob/main/docs/bufdelete.md),
+  as the former is no longer actively maintained
 
 ### Key mappings
 

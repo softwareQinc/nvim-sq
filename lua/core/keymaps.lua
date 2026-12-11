@@ -374,9 +374,37 @@ M.neo_tree = {
    },
 }
 
-M.netrw = {
+M.directory = {
    n = {
-      ["<leader>e"] = { "<cmd> Lexplore 25 <CR>", { desc = "N[e]tRw toggle" } },
+      ["<leader>e"] = {
+         function()
+            if vim.fn.has("nvim-0.13") == 0 then
+               vim.cmd("Lexplore 25")
+               return
+            end
+
+            local wins = vim.api.nvim_tabpage_list_wins(0)
+            for _, win in ipairs(wins) do
+               local buf = vim.api.nvim_win_get_buf(win)
+               if vim.bo[buf].filetype == "directory" then
+                  if #wins > 1 then
+                     vim.api.nvim_win_close(win, false)
+                  end
+                  return
+               end
+            end
+
+            local dir = vim.fn.expand("%:p:h")
+            if vim.fn.isdirectory(dir) == 0 then
+               dir = vim.fn.getcwd()
+            end
+
+            local width = math.floor(vim.o.columns * 0.25)
+            vim.cmd("topleft " .. width .. "vsplit " .. vim.fn.fnameescape(dir))
+            vim.wo.winfixwidth = true
+         end,
+         { desc = "Directory [e]xplorer toggle" },
+      },
    },
 }
 

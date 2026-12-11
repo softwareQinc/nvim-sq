@@ -1,3 +1,4 @@
--- Formatting
-vim.opt_local.shiftwidth = 2
+-- Indentation
 vim.opt_local.tabstop = 2
+
+require("core.util").undo_ftplugin("setlocal tabstop<")
