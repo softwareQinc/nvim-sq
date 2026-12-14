@@ -20,6 +20,7 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
       os.exit(1)
    end
 end
+-- TODO: Eventually migrate to `vim.o`
 vim.opt.rtp:prepend(lazypath)
 
 -- Setup lazy.nvim
@@ -39,5 +40,12 @@ require("lazy").setup({
    -- UI settings
    ui = {
       border = "rounded",
+   },
+   -- Use the native directory browser on Neovim 0.13+
+   performance = {
+      rtp = {
+         disabled_plugins = vim.fn.has("nvim-0.13") == 1 and { "netrwPlugin" }
+            or {},
+      },
    },
 })
