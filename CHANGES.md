@@ -45,7 +45,7 @@
 - Removed the `<leader>d` system clipboard delete mapping to avoid prefix
   conflicts with DAP and LSP diagnostics mappings; use Vim's native `"+d`
   command instead
-- Replaced `<leader>ea` with `<leader>re` for Haskell code evaluation to avoid
+- Replaced `<leader>ea` with `<leader>ra` for Haskell code evaluation to avoid
   a prefix conflict with the directory explorer mapping
 
 ---

@@ -54,10 +54,6 @@ M.generic = {
       ["<M-k>"] = { "<C-w>5-", { desc = "Resize split up" } },
       ["<M-j>"] = { "<C-w>5+", { desc = "Resize split down" } },
 
-      ["<leader>d"] = {
-         '"+d',
-         { desc = "[D]elete (cut) to system clipboard" },
-      },
       ["<leader>p"] = {
          '"+p',
          { desc = "[P]aste from system clipboard" },
@@ -72,10 +68,6 @@ M.generic = {
       },
    },
    x = {
-      ["<leader>d"] = {
-         '"+d',
-         { desc = "[D]elete (cut) selection to system clipboard" },
-      },
       ["<leader>p"] = {
          '"+p',
          { desc = "[P]aste over selection from system clipboard" },
@@ -1031,19 +1023,19 @@ M.go = {
 M.haskell_tools = {
    plugin = true,
    n = {
-      -- Hoogle search for the type signature of the definition under the cursor
+      -- Hoogle search for the type signature under the cursor
       ["<leader>ts"] = {
          "<cmd> lua require('haskell-tools').hoogle.hoogle_signature() <CR>",
          { desc = "Ht [t]ype [s]ignature" },
       },
 
-      -- Hoogle search for the type signature of the definition under the cursor
-      ["<leader>ea"] = {
+      -- Evaluate all code snippets in the current buffer
+      ["<leader>ra"] = {
          "<cmd> lua require('haskell-tools').lsp.buf_eval_all() <CR>",
-         { desc = "Ht [e]valuate [a]ll code snippets" },
+         { desc = "Ht [r]un [a]ll code snippets" },
       },
 
-      -- Toggle a GHCI REPL for the current package
+      -- Toggle a GHCi REPL for the current package
       ["<leader>rr"] = {
          "<cmd> lua require('haskell-tools').repl.toggle() <CR>",
          { desc = "Ht [r]EPL cu[r]rent package" },
@@ -1055,7 +1047,7 @@ M.haskell_tools = {
          { desc = "Ht [r]EPL current bu[f]fer" },
       },
 
-      -- Quit GHCi REPL for the current buffer
+      -- Quit the GHCi REPL
       ["<leader>rq"] = {
          "<cmd> lua require('haskell-tools').repl.quit() <CR>",
          { desc = "Ht [r]EPL [q]uit" },
