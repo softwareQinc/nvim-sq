@@ -27,23 +27,23 @@ M.generic = {
 
       ["<leader>bl"] = {
          function()
-            vim.opt.background = "light"
+            vim.o.background = "light"
          end,
          { desc = "[B]ackground [l]ight" },
       },
       ["<leader>bd"] = {
          function()
-            vim.opt.background = "dark"
+            vim.o.background = "dark"
          end,
          { desc = "[B]ackground [d]ark" },
       },
       ["<leader>bt"] = {
          function()
             ---@diagnostic disable-next-line: undefined-field
-            if vim.opt.background:get() == "light" then
-               vim.opt.background = "dark"
+            if vim.o.background == "light" then
+               vim.o.background = "dark"
             else
-               vim.opt.background = "light"
+               vim.o.background = "light"
             end
          end,
          { desc = "[B]ackground [t]oggle, light <-> dark toggle" },

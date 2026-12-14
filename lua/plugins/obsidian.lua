@@ -28,7 +28,7 @@ return {
          pattern = { vaults_dir .. "/**.md" },
          desc = "Set conceallevel=2 for Obsidian Markdown buffers",
          callback = function()
-            vim.opt_local.conceallevel = 2
+            vim.wo[0][0].conceallevel = 2
          end,
       })
    end,

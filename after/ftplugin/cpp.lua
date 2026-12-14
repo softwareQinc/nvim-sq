@@ -1,6 +1,6 @@
 -- 80/120 column markers
 ---@diagnostic disable-next-line: missing-fields
-vim.opt_local.colorcolumn = { "80", "120" }
+vim.wo[0][0].colorcolumn = { "80", "120" }
 
 -- Keymaps to execute the current C++ buffer in Normal mode
 local util = require("core.util")

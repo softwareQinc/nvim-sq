@@ -1,6 +1,6 @@
 ---@type LazySpec
 return {
-   -- Tree-sitter: syntax parsing, highlighting, indentation, and folding
+   -- Tree-sitter: Syntax parsing, highlighting, indentation, and folding
    {
       "nvim-treesitter/nvim-treesitter",
       branch = "main",
@@ -121,12 +121,6 @@ return {
                   -- Cancel any pending installation check for this buffer
                   stop_timer(buf)
                   enabled_buffers[buf] = nil
-
-                  -- Enable features immediately if the parser is installed
-                  if parser_is_installed(language) then
-                     enable_treesitter_features(buf, language)
-                     return
-                  end
 
                   -- Skip unsupported languages
                   if not parser_is_available(language) then

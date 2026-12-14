@@ -22,7 +22,7 @@ vim.api.nvim_create_autocmd({ "VimEnter", "WinEnter", "BufWinEnter" }, {
    group = generic_grp,
    desc = "Set cursorline/cursorlineopt in active buffer",
    callback = function()
-      vim.opt_local.cursorlineopt = "both"
+      vim.wo[0][0].cursorlineopt = "both"
    end,
 })
 -- Cursor line in inactive buffers
@@ -30,7 +30,7 @@ vim.api.nvim_create_autocmd("WinLeave", {
    group = generic_grp,
    desc = "Set cursorline/cursorlineopt in inactive buffer",
    callback = function()
-      vim.opt_local.cursorlineopt = "line"
+      vim.wo[0][0].cursorlineopt = "line"
    end,
 })
 
@@ -56,7 +56,7 @@ vim.api.nvim_create_autocmd("TermOpen", {
    group = terminal_grp,
    desc = "Disable spell checking in terminal windows",
    callback = function()
-      vim.opt_local.spell = false
+      vim.wo[0][0].spell = false
    end,
 })
 -- Enter terminal windows in Insert mode
@@ -73,7 +73,7 @@ vim.api.nvim_create_autocmd("TermOpen", {
          return
       end
       vim.cmd.startinsert()
-      vim.opt_local.number = false
+      vim.wo[0][0].number = false
    end,
 })
 -- Exit terminal windows without pressing any key
@@ -91,7 +91,7 @@ vim.api.nvim_create_autocmd("FileType", {
    pattern = { "qf" },
    desc = "Disable spell checking in quickfix lists",
    callback = function()
-      vim.opt_local.spell = false
+      vim.wo[0][0].spell = false
    end,
 })
 -- Open the quickfix window after quickfix commands when results are available
@@ -160,7 +160,7 @@ vim.api.nvim_create_autocmd({ "BufReadPre", "FileReadPre" }, {
    pattern = { "*.gpg", "*.asc" },
    desc = "Do not write to ~/.viminfo while editing GnuPG-encrypted files",
    callback = function()
-      vim.opt.viminfo = ""
+      vim.o.viminfo = ""
    end,
 })
 -- We don't want a swap file, as it writes unencrypted data to disk
@@ -169,9 +169,9 @@ vim.api.nvim_create_autocmd({ "BufReadPre", "FileReadPre" }, {
    pattern = { "*.gpg", "*.asc" },
    desc = "Disable swap and shada files while editing GnuPG-encrypted files",
    callback = function()
-      vim.opt_local.swapfile = false
-      vim.opt_local.undofile = false
-      vim.opt.shada = ""
+      vim.bo.swapfile = false
+      vim.bo.undofile = false
+      vim.o.shada = ""
    end,
 })
 -- Set binary mode to read the encrypted file
@@ -180,7 +180,7 @@ vim.api.nvim_create_autocmd({ "BufReadPre", "FileReadPre" }, {
    pattern = { "*.gpg" },
    desc = "Set binary mode when reading GnuPG-encrpyted files",
    callback = function()
-      vim.opt_local.binary = true
+      vim.bo.binary = true
    end,
 })
 vim.api.nvim_create_autocmd({ "BufReadPre", "FileReadPre" }, {
@@ -201,7 +201,7 @@ vim.api.nvim_create_autocmd({ "BufReadPost", "FileReadPost" }, {
    pattern = { "*.gpg" },
    desc = "Set Normal mode for editing GnuPG-encrypted files",
    callback = function()
-      vim.opt_local.binary = false
+      vim.bo.binary = false
    end,
 })
 vim.api.nvim_create_autocmd({ "BufReadPost", "FileReadPost" }, {
@@ -222,7 +222,7 @@ vim.api.nvim_create_autocmd({ "BufWritePre", "FileWritePre" }, {
    pattern = { "*.gpg" },
    desc = "Convert all text to encrypted text before writing GnuPG-encrypted files",
    callback = function()
-      vim.opt_local.binary = false
+      vim.bo.binary = false
    end,
 })
 vim.api.nvim_create_autocmd({ "BufWritePre", "FileWritePre" }, {

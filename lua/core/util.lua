@@ -66,7 +66,7 @@ function M.map_all_keys(tbl, default_opts)
    end
 end
 
---- Set Neovim options for multiple scopes like `o`, `bo`, `wo`, `opt`, etc.
+--- Set Neovim options for multiple scopes like `o`, `bo`, `wo`, `go`, etc.
 ---@param options table Options grouped by scope name
 function M.set_options(options)
    for scope, settings in pairs(options) do

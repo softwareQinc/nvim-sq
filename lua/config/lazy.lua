@@ -20,6 +20,7 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
       os.exit(1)
    end
 end
+-- TODO: Eventually migrate to `vim.o`
 vim.opt.rtp:prepend(lazypath)
 
 -- Setup lazy.nvim

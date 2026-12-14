@@ -48,14 +48,14 @@ return {
             statusline = false,
          },
       }
-      vim.opt.shortmess:append("I") -- disable Neovim welcome message
+      vim.cmd.set("shortmess+=I") -- disable Neovim welcome message
       require("dashboard").setup(opts)
       -- Hide end-of-buffer `~` markers in the Dashboard buffer to avoid a
       -- brief flash on startup
       vim.api.nvim_create_autocmd("FileType", {
          pattern = { "dashboard" },
          callback = function()
-            vim.opt_local.fillchars:append("eob: ")
+            vim.cmd([[setlocal fillchars+=eob:\ ]])
             require("core.util").undo_ftplugin("setlocal fillchars<")
          end,
       })
