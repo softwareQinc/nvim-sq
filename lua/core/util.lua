@@ -351,7 +351,6 @@ end
 ---@return string[] A table containing the file paths of valid open buffers
 function M.get_buffer_paths()
    local search_paths = {}
-
    for _, bufnr in ipairs(vim.api.nvim_list_bufs()) do
       -- Only consider listed, regular file buffers
       if vim.bo[bufnr].buflisted and vim.bo[bufnr].buftype == "" then
@@ -363,7 +362,6 @@ function M.get_buffer_paths()
          end
       end
    end
-
    return search_paths
 end
 
