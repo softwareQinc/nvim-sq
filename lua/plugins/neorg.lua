@@ -1,7 +1,7 @@
 ---@type LazyPluginSpec
 return {
    "nvim-neorg/neorg",
-   ft = "norg",
+   ft = { "norg" },
    opts = {
       load = {
          ["core.defaults"] = {},

@@ -1,7 +1,7 @@
 ---@type LazyPluginSpec
 return {
    "folke/lazydev.nvim",
-   ft = "lua",
+   ft = { "lua" },
    opts = {
       library = {
          -- See the configuration section for more details
