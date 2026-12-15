@@ -27,23 +27,23 @@ M.generic = {
 
       ["<leader>bl"] = {
          function()
-            vim.opt.background = "light"
+            vim.o.background = "light"
          end,
          { desc = "[B]ackground [l]ight" },
       },
       ["<leader>bd"] = {
          function()
-            vim.opt.background = "dark"
+            vim.o.background = "dark"
          end,
          { desc = "[B]ackground [d]ark" },
       },
       ["<leader>bt"] = {
          function()
             ---@diagnostic disable-next-line: undefined-field
-            if vim.opt.background:get() == "light" then
-               vim.opt.background = "dark"
+            if vim.o.background == "light" then
+               vim.o.background = "dark"
             else
-               vim.opt.background = "light"
+               vim.o.background = "light"
             end
          end,
          { desc = "[B]ackground [t]oggle, light <-> dark toggle" },
@@ -54,10 +54,6 @@ M.generic = {
       ["<M-k>"] = { "<C-w>5-", { desc = "Resize split up" } },
       ["<M-j>"] = { "<C-w>5+", { desc = "Resize split down" } },
 
-      ["<leader>d"] = {
-         '"+d',
-         { desc = "[D]elete (cut) to system clipboard" },
-      },
       ["<leader>p"] = {
          '"+p',
          { desc = "[P]aste from system clipboard" },
@@ -72,10 +68,6 @@ M.generic = {
       },
    },
    x = {
-      ["<leader>d"] = {
-         '"+d',
-         { desc = "[D]elete (cut) selection to system clipboard" },
-      },
       ["<leader>p"] = {
          '"+p',
          { desc = "[P]aste over selection from system clipboard" },
@@ -374,9 +366,37 @@ M.neo_tree = {
    },
 }
 
-M.netrw = {
+M.directory = {
    n = {
-      ["<leader>e"] = { "<cmd> Lexplore 25 <CR>", { desc = "N[e]tRw toggle" } },
+      ["<leader>e"] = {
+         function()
+            if vim.fn.has("nvim-0.13") == 0 then
+               vim.cmd("Lexplore 25")
+               return
+            end
+
+            local wins = vim.api.nvim_tabpage_list_wins(0)
+            for _, win in ipairs(wins) do
+               local buf = vim.api.nvim_win_get_buf(win)
+               if vim.bo[buf].filetype == "directory" then
+                  if #wins > 1 then
+                     vim.api.nvim_win_close(win, false)
+                  end
+                  return
+               end
+            end
+
+            local dir = vim.fn.expand("%:p:h")
+            if vim.fn.isdirectory(dir) == 0 then
+               dir = vim.fn.getcwd()
+            end
+
+            local width = math.floor(vim.o.columns * 0.25)
+            vim.cmd("topleft " .. width .. "vsplit " .. vim.fn.fnameescape(dir))
+            vim.wo.winfixwidth = true
+         end,
+         { desc = "Directory [e]xplorer toggle" },
+      },
    },
 }
 
@@ -915,27 +935,53 @@ M.which_key = {
 
 ------------------------------------------------------------------------------
 -- Buffer-local (plugin) keymaps
-M.compile_and_run_current_cpp = {
+M.compile_and_execute_current_cpp = {
    plugin = true,
    n = {
       ["<leader>cx"] = {
          function()
             local current_file = vim.fn.expand("%:p")
-            local output_file = vim.fn.fnamemodify(current_file, ":r")
-            local terminal_cmd = "split | term " .. vim.o.shell .. ' -c "make '
-            if vim.v.count > 0 then
-               local flag = (vim.bo.filetype == "c") and "CFLAGS=-std=c"
-                  or "CXXFLAGS=-std=c++"
-               terminal_cmd = terminal_cmd .. flag .. vim.v.count .. " "
-            end
-            terminal_cmd = terminal_cmd
-               .. output_file
+            local output_file = current_file .. ".out"
+            local is_c = vim.bo.filetype == "c"
+            local compiler = is_c and "cc" or "c++"
+            local flags = vim.v.count > 0
+                  and (" -std=" .. (is_c and "c" or "c++") .. vim.v.count)
+               or ""
+
+            local makefile = "%.out: %\n\t"
+               .. compiler
+               .. flags
+               .. ' "$<" -o "$@"\n'
+
+            local cmd = "printf %s "
+               .. vim.fn.shellescape(makefile)
+               .. " | make -r -f - "
+               .. vim.fn.shellescape(output_file)
                .. " && "
-               .. output_file
+               .. vim.fn.shellescape(output_file)
+
+            vim.cmd("new")
+            vim.fn.jobstart({ "sh", "-c", cmd }, { term = true })
+         end,
+         { desc = "[C]ompile and e[x]ecute current C/C++ buffer" },
+      },
+   },
+}
+
+M.compile_and_execute_current_zig = {
+   plugin = true,
+   n = {
+      ["<leader>cx"] = {
+         function()
+            local current_file = vim.fn.expand("%:p")
+            local terminal_cmd = "split | term "
+               .. vim.o.shell
+               .. ' -c "zig run '
+               .. current_file
                .. '"'
             vim.api.nvim_command(terminal_cmd)
          end,
-         { desc = "[C]ompile and e[x]ecute current C/C++ buffer" },
+         { desc = "[C]ompile and e[x]ecute current Zig buffer" },
       },
    },
 }
@@ -957,19 +1003,19 @@ M.go = {
 M.haskell_tools = {
    plugin = true,
    n = {
-      -- Hoogle search for the type signature of the definition under the cursor
+      -- Hoogle search for the type signature under the cursor
       ["<leader>ts"] = {
          "<cmd> lua require('haskell-tools').hoogle.hoogle_signature() <CR>",
          { desc = "Ht [t]ype [s]ignature" },
       },
 
-      -- Hoogle search for the type signature of the definition under the cursor
-      ["<leader>ea"] = {
+      -- Evaluate all code snippets in the current buffer
+      ["<leader>ra"] = {
          "<cmd> lua require('haskell-tools').lsp.buf_eval_all() <CR>",
-         { desc = "Ht [e]valuate [a]ll code snippets" },
+         { desc = "Ht [r]un [a]ll code snippets" },
       },
 
-      -- Toggle a GHCI REPL for the current package
+      -- Toggle a GHCi REPL for the current package
       ["<leader>rr"] = {
          "<cmd> lua require('haskell-tools').repl.toggle() <CR>",
          { desc = "Ht [r]EPL cu[r]rent package" },
@@ -981,7 +1027,7 @@ M.haskell_tools = {
          { desc = "Ht [r]EPL current bu[f]fer" },
       },
 
-      -- Quit GHCi REPL for the current buffer
+      -- Quit the GHCi REPL
       ["<leader>rq"] = {
          "<cmd> lua require('haskell-tools').repl.quit() <CR>",
          { desc = "Ht [r]EPL [q]uit" },
@@ -1217,6 +1263,16 @@ M.nvim_lspconfig = {
    },
 }
 
+M.run_current_lua = {
+   plugin = true,
+   n = {
+      ["<leader>cx"] = {
+         "<cmd> source %<CR>",
+         { desc = "E[x]ecute current Lua buffer" },
+      },
+   },
+}
+
 M.run_current_python = {
    plugin = true,
    n = {
@@ -1245,24 +1301,6 @@ M.run_current_qasm = {
       ["<leader>cf"] = {
          ":<C-u>lua vim.cmd('!qpp_qasm <% ' .. vim.v.count1 .. ' psi') <CR>",
          { desc = "Execute with qpp_qasm, display the [f]inal state" },
-      },
-   },
-}
-
-M.run_current_zig = {
-   plugin = true,
-   n = {
-      ["<leader>cx"] = {
-         function()
-            local current_file = vim.fn.expand("%:p")
-            local terminal_cmd = "split | term "
-               .. vim.o.shell
-               .. ' -c "zig run '
-               .. current_file
-               .. '"'
-            vim.api.nvim_command(terminal_cmd)
-         end,
-         { desc = "E[x]ecute current Zig buffer" },
       },
    },
 }
