@@ -1,6 +1,6 @@
 # Changelog
 
-## nvim-sq 4.0 - 15 December 2026
+## nvim-sq - fzf-lua branch
 
 ### Features
 
@@ -21,7 +21,7 @@
 
 ---
 
-## nvim-sq 4.0 - 14 December 2026
+## nvim-sq 4.0 - 15 December 2026
 
 ### Features
 
