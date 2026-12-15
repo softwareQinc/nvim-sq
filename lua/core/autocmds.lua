@@ -17,22 +17,18 @@ vim.api.nvim_create_autocmd({ "ColorScheme", "VimEnter" }, {
    desc = "Set SignColumn color to background color",
    command = "hi! link SignColumn Normal",
 })
--- Cursor line in active buffer
-vim.api.nvim_create_autocmd({ "VimEnter", "WinEnter", "BufWinEnter" }, {
-   group = generic_grp,
-   desc = "Set cursorline/cursorlineopt in active buffer",
-   callback = function()
-      vim.wo[0][0].cursorlineopt = "both"
-   end,
-})
--- Cursor line in inactive buffers
-vim.api.nvim_create_autocmd("WinLeave", {
-   group = generic_grp,
-   desc = "Set cursorline/cursorlineopt in inactive buffer",
-   callback = function()
-      vim.wo[0][0].cursorlineopt = "line"
-   end,
-})
+-- Highlight cursor line number only in the active window
+vim.api.nvim_create_autocmd(
+   { "VimEnter", "WinEnter", "BufWinEnter", "WinLeave" },
+   {
+      group = generic_grp,
+      desc = "Set cursorlineopt based on window focus",
+      callback = function(ev)
+         vim.wo[0][0].cursorlineopt = ev.event == "WinLeave" and "line"
+            or "both"
+      end,
+   }
+)
 
 -- Restore last cursor position and centre the screen when reopening a file
 local restore_cursor_grp =
