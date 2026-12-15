@@ -89,7 +89,7 @@ return {
          require("dap-python").setup()
          local grp =
             vim.api.nvim_create_augroup("Nvim-DAP-Python", { clear = true })
-         vim.api.nvim_create_autocmd({ "LspAttach", "FileType" }, {
+         vim.api.nvim_create_autocmd("FileType", {
             group = grp,
             pattern = { "python" },
             desc = "Keymaps nvim-dap-python (buffer-local)",
@@ -117,7 +117,7 @@ return {
             require("dap-go").setup(opts)
             local grp =
                vim.api.nvim_create_augroup("Nvim-DAP-Go", { clear = true })
-            vim.api.nvim_create_autocmd({ "LspAttach", "FileType" }, {
+            vim.api.nvim_create_autocmd("FileType", {
                group = grp,
                pattern = { "go" },
                desc = "Keymaps nvim-dap-go (buffer-local)",
