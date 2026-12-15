@@ -2,7 +2,7 @@
 return {
    -- Go tooling support
    "olexsmir/gopher.nvim",
-   ft = "go",
+   ft = { "go" },
    config =
       ---@param _ LazyPlugin
       ---@param opts table
