@@ -1307,7 +1307,7 @@ M.run_current_lua = {
    plugin = true,
    n = {
       ["<leader>cx"] = {
-         "<cmd> source %<CR>",
+         "<cmd> source % <CR>",
          { desc = "E[x]ecute current Lua buffer" },
       },
    },
