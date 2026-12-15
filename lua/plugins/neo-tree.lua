@@ -8,4 +8,9 @@ return {
    },
    cmd = "Neotree",
    branch = "v3.x",
+   opts = {
+      filesystem = {
+         hijack_netrw_behavior = "disabled", -- retain native directory browser
+      },
+   },
 }
