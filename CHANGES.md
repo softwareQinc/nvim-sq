@@ -1,6 +1,6 @@
 # Changelog
 
-## nvim-sq - fzf-lua branch
+## nvim-sq 4.0 - 15 December 2026
 
 ### Features
 
@@ -42,6 +42,7 @@
 
 ### Key mappings
 
+- Lua buffers can now be executed with `<leader>cx`
 - Removed the `<leader>d` system clipboard delete mapping to avoid prefix
   conflicts with DAP and LSP diagnostics mappings; use Vim's native `"+d`
   command instead

@@ -981,7 +981,7 @@ M.which_key = {
 
 ------------------------------------------------------------------------------
 -- Buffer-local (plugin) keymaps
-M.compile_and_run_current_cpp = {
+M.compile_and_execute_current_cpp = {
    plugin = true,
    n = {
       ["<leader>cx"] = {
@@ -1002,6 +1002,24 @@ M.compile_and_run_current_cpp = {
             vim.api.nvim_command(terminal_cmd)
          end,
          { desc = "[C]ompile and e[x]ecute current C/C++ buffer" },
+      },
+   },
+}
+
+M.compile_and_execute_current_zig = {
+   plugin = true,
+   n = {
+      ["<leader>cx"] = {
+         function()
+            local current_file = vim.fn.expand("%:p")
+            local terminal_cmd = "split | term "
+               .. vim.o.shell
+               .. ' -c "zig run '
+               .. current_file
+               .. '"'
+            vim.api.nvim_command(terminal_cmd)
+         end,
+         { desc = "[C]ompile and e[x]ecute current Zig buffer" },
       },
    },
 }
@@ -1281,6 +1299,16 @@ M.nvim_lspconfig = {
    },
 }
 
+M.run_current_lua = {
+   plugin = true,
+   n = {
+      ["<leader>cx"] = {
+         "<cmd> source %<CR>",
+         { desc = "E[x]ecute current Lua buffer" },
+      },
+   },
+}
+
 M.run_current_python = {
    plugin = true,
    n = {
@@ -1309,24 +1337,6 @@ M.run_current_qasm = {
       ["<leader>cf"] = {
          ":<C-u>lua vim.cmd('!qpp_qasm <% ' .. vim.v.count1 .. ' psi') <CR>",
          { desc = "Execute with qpp_qasm, display the [f]inal state" },
-      },
-   },
-}
-
-M.run_current_zig = {
-   plugin = true,
-   n = {
-      ["<leader>cx"] = {
-         function()
-            local current_file = vim.fn.expand("%:p")
-            local terminal_cmd = "split | term "
-               .. vim.o.shell
-               .. ' -c "zig run '
-               .. current_file
-               .. '"'
-            vim.api.nvim_command(terminal_cmd)
-         end,
-         { desc = "E[x]ecute current Zig buffer" },
       },
    },
 }
