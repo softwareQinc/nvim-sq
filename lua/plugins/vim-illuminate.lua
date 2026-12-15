@@ -23,7 +23,6 @@ return {
          vim.api.nvim_create_augroup("Vim-illuminate", { clear = true })
       api.nvim_create_autocmd("ColorScheme", {
          group = grp,
-         pattern = { "*" },
          desc = "Auto update the highlight style when the color scheme changes (vim-illuminate)",
          callback = set_illumintate_hl,
       })
