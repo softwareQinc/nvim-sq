@@ -987,19 +987,27 @@ M.compile_and_execute_current_cpp = {
       ["<leader>cx"] = {
          function()
             local current_file = vim.fn.expand("%:p")
-            local output_file = vim.fn.fnamemodify(current_file, ":r")
-            local terminal_cmd = "split | term " .. vim.o.shell .. ' -c "make '
-            if vim.v.count > 0 then
-               local flag = (vim.bo.filetype == "c") and "CFLAGS=-std=c"
-                  or "CXXFLAGS=-std=c++"
-               terminal_cmd = terminal_cmd .. flag .. vim.v.count .. " "
-            end
-            terminal_cmd = terminal_cmd
-               .. output_file
+            local output_file = current_file .. ".out"
+            local is_c = vim.bo.filetype == "c"
+            local compiler = is_c and "cc" or "c++"
+            local flags = vim.v.count > 0
+                  and (" -std=" .. (is_c and "c" or "c++") .. vim.v.count)
+               or ""
+
+            local makefile = "%.out: %\n\t"
+               .. compiler
+               .. flags
+               .. ' "$<" -o "$@"\n'
+
+            local cmd = "printf %s "
+               .. vim.fn.shellescape(makefile)
+               .. " | make -r -f - "
+               .. vim.fn.shellescape(output_file)
                .. " && "
-               .. output_file
-               .. '"'
-            vim.api.nvim_command(terminal_cmd)
+               .. vim.fn.shellescape(output_file)
+
+            vim.cmd("new")
+            vim.fn.jobstart({ "sh", "-c", cmd }, { term = true })
          end,
          { desc = "[C]ompile and e[x]ecute current C/C++ buffer" },
       },
