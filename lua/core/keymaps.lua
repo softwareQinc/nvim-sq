@@ -40,11 +40,7 @@ M.generic = {
       ["<leader>bt"] = {
          function()
             ---@diagnostic disable-next-line: undefined-field
-            if vim.o.background == "light" then
-               vim.o.background = "dark"
-            else
-               vim.o.background = "light"
-            end
+            vim.o.background = vim.o.background == "light" and "dark" or "light"
          end,
          { desc = "[B]ackground [t]oggle, light <-> dark toggle" },
       },
@@ -163,12 +159,12 @@ M.color_toggle = {
       ["<leader>tt"] = {
          function()
             local ui = require("core.ui")
-            local state = require("core.state")
-            state.color_toggle_current.manual_set = true
-            if state.color_toggle_current.light_scheme_set then
-               ui.set_dark_scheme(state.color_toggle_current["dark"])
+            local current = require("core.state").color_toggle_current
+            current.manual_set = true
+            if current.light_scheme_set then
+               ui.set_dark_scheme(current.dark)
             else
-               ui.set_light_scheme(state.color_toggle_current["light"])
+               ui.set_light_scheme(current.light)
             end
          end,
          { desc = "[T]heme [t]oggle, light <-> dark toggle" },
