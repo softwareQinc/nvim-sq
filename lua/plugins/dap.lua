@@ -84,7 +84,7 @@ return {
    {
       "mfussenegger/nvim-dap-python",
       dependencies = { "mfussenegger/nvim-dap", "rcarriga/nvim-dap-ui" },
-      ft = "python",
+      ft = { "python" },
       config = function()
          require("dap-python").setup()
          local grp =
@@ -109,7 +109,7 @@ return {
    {
       "leoluz/nvim-dap-go",
       dependencies = { "mfussenegger/nvim-dap", "rcarriga/nvim-dap-ui" },
-      ft = "go",
+      ft = { "go" },
       config =
          ---@param _ LazyPlugin
          ---@param opts table
