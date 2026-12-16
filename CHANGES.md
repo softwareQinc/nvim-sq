@@ -1,27 +1,6 @@
 # Changelog
 
-## nvim-sq 4.0 - 15 December 2026
-
-### Features
-
-- Migrated the picker interface from
-  [telescope.nvim](https://github.com/nvim-telescope/telescope.nvim) to
-  [fzf-lua](https://github.com/ibhagwan/fzf-lua)
-
-### Plugins
-
-- Replaced [telescope.nvim](https://github.com/nvim-telescope/telescope.nvim)
-  with [fzf-lua](https://github.com/ibhagwan/fzf-lua)
-- Removed [ChatGPT.nvim](https://github.com/jackMort/ChatGPT.nvim) because it
-  depends on Telescope
-
-### Key mappings
-
-- None
-
----
-
-## nvim-sq 4.0 - 15 December 2026
+## nvim-sq 4.0 - 16 December 2026
 
 ### Features
 
@@ -42,7 +21,7 @@
 
 ### Key mappings
 
-- Lua buffers can now be executed with `<leader>cx`
+- Lua buffers and visual selections can now be executed with `<leader>cx`
 - Removed the `<leader>d` system clipboard delete mapping to avoid prefix
   conflicts with DAP and LSP diagnostics mappings; use Vim's native `"+d`
   command instead

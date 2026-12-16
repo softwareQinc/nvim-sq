@@ -977,35 +977,59 @@ M.which_key = {
 
 ------------------------------------------------------------------------------
 -- Buffer-local (plugin) keymaps
+
+--- Display and execute a command in a terminal split.
+---@param cmd string Command to execute
+---@param display_cmd? string Command to display (defaults to cmd)
+local function execute_in_terminal(cmd, display_cmd)
+   vim.cmd("new")
+   vim.fn.jobstart(
+      "printf '%s\\n' "
+         .. vim.fn.shellescape("$ " .. (display_cmd or cmd))
+         .. "; "
+         .. cmd,
+      { term = true }
+   )
+end
+
 M.compile_and_execute_current_cpp = {
    plugin = true,
    n = {
       ["<leader>cx"] = {
          function()
-            local current_file = vim.fn.expand("%:p")
-            local output_file = current_file .. ".out"
+            local current_file = vim.fn.shellescape(vim.fn.expand("%:p"))
+            local output_file =
+               vim.fn.shellescape(vim.fn.expand("%:p") .. ".out")
             local is_c = vim.bo.filetype == "c"
             local compiler = is_c and "cc" or "c++"
-            local flags = vim.v.count > 0
-                  and (" -std=" .. (is_c and "c" or "c++") .. vim.v.count)
-               or ""
 
-            local makefile = "%.out: %\n\t"
-               .. compiler
-               .. flags
-               .. ' "$<" -o "$@"\n'
+            if vim.v.count > 0 then
+               compiler = compiler
+                  .. " -std="
+                  .. (is_c and "c" or "c++")
+                  .. vim.v.count
+            end
 
-            local cmd = "printf %s "
-               .. vim.fn.shellescape(makefile)
+            local rule = "%.out: %\n\t@" .. compiler .. ' "$<" -o "$@"'
+
+            local cmd = "printf '%s\\n' "
+               .. vim.fn.shellescape(rule)
                .. " | make -r -f - "
-               .. vim.fn.shellescape(output_file)
+               .. output_file
                .. " && "
-               .. vim.fn.shellescape(output_file)
+               .. output_file
 
-            vim.cmd("new")
-            vim.fn.jobstart({ "sh", "-c", cmd }, { term = true })
+            local display_cmd = compiler
+               .. " "
+               .. current_file
+               .. " -o "
+               .. output_file
+               .. " && "
+               .. output_file
+
+            execute_in_terminal(cmd, display_cmd)
          end,
-         { desc = "[C]ompile and e[x]ecute current C/C++ buffer" },
+         { desc = "[C]ompile and e[x]ecute current C/C++ file" },
       },
    },
 }
@@ -1015,15 +1039,63 @@ M.compile_and_execute_current_zig = {
    n = {
       ["<leader>cx"] = {
          function()
-            local current_file = vim.fn.expand("%:p")
-            local terminal_cmd = "split | term "
-               .. vim.o.shell
-               .. ' -c "zig run '
-               .. current_file
-               .. '"'
-            vim.api.nvim_command(terminal_cmd)
+            local current_file = vim.fn.shellescape(vim.fn.expand("%:p"))
+            execute_in_terminal("zig run " .. current_file)
          end,
-         { desc = "[C]ompile and e[x]ecute current Zig buffer" },
+         { desc = "[C]ompile and e[x]ecute current Zig file" },
+      },
+   },
+}
+
+M.execute_current_lua = {
+   plugin = true,
+   n = {
+      ["<leader>cx"] = {
+         "<cmd> source <CR>",
+         { desc = "E[x]ecute current Lua buffer" },
+      },
+   },
+   x = {
+      ["<leader>cx"] = {
+         ":source <CR>",
+         { desc = "E[x]ecute selected Lua lines" },
+      },
+   },
+}
+
+M.execute_current_python = {
+   plugin = true,
+   n = {
+      ["<leader>cx"] = {
+         function()
+            local current_file = vim.fn.shellescape(vim.fn.expand("%:p"))
+            execute_in_terminal("python3 " .. current_file)
+         end,
+         { desc = "E[x]ecute current Python file" },
+      },
+   },
+}
+
+M.execute_current_qasm = {
+   plugin = true,
+   n = {
+      ["<leader>cx"] = {
+         function()
+            local current_file = vim.fn.shellescape(vim.fn.expand("%:p"))
+            execute_in_terminal(
+               "qpp_qasm < " .. current_file .. " " .. vim.v.count1
+            )
+         end,
+         { desc = "E[x]ecute with qpp_qasm" },
+      },
+      ["<leader>cf"] = {
+         function()
+            local current_file = vim.fn.shellescape(vim.fn.expand("%:p"))
+            execute_in_terminal(
+               "qpp_qasm < " .. current_file .. " " .. vim.v.count1 .. " psi"
+            )
+         end,
+         { desc = "Execute with qpp_qasm, display the [f]inal state" },
       },
    },
 }
@@ -1209,7 +1281,7 @@ M.nvim_lspconfig = {
                return
             end
             vim.g.inlay_hints_enabled = not vim.g.inlay_hints_enabled
-            -- apply ONLY to buffers without local override
+            -- Apply ONLY to buffers without local override
             for _, bufnr in ipairs(vim.api.nvim_list_bufs()) do
                if
                   vim.api.nvim_buf_is_loaded(bufnr)
@@ -1299,48 +1371,6 @@ M.nvim_lspconfig = {
             vim.diagnostic.enable(not vim.diagnostic.is_enabled())
          end,
          { desc = "LSP [d]iagnostics current [l]evel [t]oggle" },
-      },
-   },
-}
-
-M.run_current_lua = {
-   plugin = true,
-   n = {
-      ["<leader>cx"] = {
-         "<cmd> source % <CR>",
-         { desc = "E[x]ecute current Lua buffer" },
-      },
-   },
-}
-
-M.run_current_python = {
-   plugin = true,
-   n = {
-      ["<leader>cx"] = {
-         function()
-            local current_file = vim.fn.expand("%:p")
-            local terminal_cmd = "split | term "
-               .. vim.o.shell
-               .. ' -c  "python3 '
-               .. current_file
-               .. '"'
-            vim.api.nvim_command(terminal_cmd)
-         end,
-         { desc = "E[x]ecute current Python buffer" },
-      },
-   },
-}
-
-M.run_current_qasm = {
-   plugin = true,
-   n = {
-      ["<leader>cx"] = {
-         ":<C-u>lua vim.cmd('!qpp_qasm <% ' .. vim.v.count1) <CR>",
-         { desc = "E[x]ecute with qpp_qasm" },
-      },
-      ["<leader>cf"] = {
-         ":<C-u>lua vim.cmd('!qpp_qasm <% ' .. vim.v.count1 .. ' psi') <CR>",
-         { desc = "Execute with qpp_qasm, display the [f]inal state" },
       },
    },
 }
