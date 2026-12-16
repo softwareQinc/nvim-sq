@@ -978,7 +978,7 @@ M.which_key = {
 ------------------------------------------------------------------------------
 -- Buffer-local (plugin) keymaps
 
---- Display and execute a command in a terminal split.
+--- Display and execute a command in a terminal split
 ---@param cmd string Command to execute
 ---@param display_cmd? string Command to display (defaults to cmd)
 local function execute_in_terminal(cmd, display_cmd)
