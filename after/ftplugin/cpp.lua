@@ -6,5 +6,5 @@ local keymaps = require("core.keymaps")
 vim.wo[0][0].colorcolumn = { "80", "120" }
 util.undo_ftplugin("setlocal colorcolumn<")
 
--- Keymaps to execute the current C++ buffer in Normal mode
+-- Keymaps to execute the current C++ file in Normal mode
 util.map_keys(keymaps.compile_and_execute_current_cpp, { buffer = true })
