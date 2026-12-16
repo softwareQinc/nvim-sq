@@ -1010,7 +1010,12 @@ M.compile_and_execute_current_cpp = {
                   .. vim.v.count
             end
 
-            local rule = "%.out: %\n\t@" .. compiler .. ' "$<" -o "$@"'
+            -- Escape dollar signs in the Make recipe to preserve literal filenames
+            local rule = "%.out: %\n\t@"
+               .. (compiler .. " " .. current_file .. " -o " .. output_file):gsub(
+                  "%$",
+                  "$$"
+               )
 
             local cmd = "printf '%s\\n' "
                .. vim.fn.shellescape(rule)
