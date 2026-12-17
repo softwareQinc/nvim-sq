@@ -212,7 +212,7 @@ M.conform = {
    [{ "n", "x" }] = {
       ["<leader>fm"] = {
          function()
-            require("conform").format({ lsp_fallback = true, async = false })
+            require("conform").format()
          end,
          { desc = "Conform/LSP [f]or[m]at" },
       },
