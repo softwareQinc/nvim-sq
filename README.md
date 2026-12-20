@@ -313,3 +313,10 @@ If the [Neorg](https://github.com/nvim-neorg/neorg) plugin, configured in
 work properly, refer to the
 [Neorg's Kickstart](https://github.com/nvim-neorg/neorg/wiki/Kickstart) for
 detailed installation instructions and troubleshooting.
+
+On Neovim 0.13 and later, a fresh installation may report an `E151: No match`
+error during lazy.nvim's documentation generation task for Neorg. This is
+caused by a change in Neovim's `:helptags` implementation when a
+documentation directory contains no Vim help files. The error is non-fatal and
+can be safely ignored. It does not affect Neorg's installation or
+functionality.
