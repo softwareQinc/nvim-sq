@@ -1,5 +1,14 @@
 # Changelog
 
+## fzf-lua branch
+
+- Replaced [telescope.nvim](https://github.com/nvim-telescope/telescope.nvim)
+  with [fzf-lua](https://github.com/ibhagwan/fzf-lua) and removed
+  [ChatGPT.nvim](https://github.com/jackMort/ChatGPT.nvim) due to its
+  dependency on `Telescope`
+
+---
+
 ## nvim-sq 4.0 - 20 December 2026
 
 ### Features
