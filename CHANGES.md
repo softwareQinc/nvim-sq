@@ -1,6 +1,6 @@
 # Changelog
 
-## nvim-sq 4.0 - 16 December 2026
+## nvim-sq 4.0 - 20 December 2026
 
 ### Features
 
