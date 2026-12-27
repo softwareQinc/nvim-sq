@@ -16,8 +16,11 @@ return {
             sh = { "shfmt" },
             typescript = { "prettier" },
          },
+         default_format_opts = {
+            lsp_format = "fallback",
+         },
          ---@param bufnr integer Buffer number
-         ---@return table|nil conform.FormatOpts|nil
+         ---@return conform.FormatOpts|nil
          format_on_save = function(bufnr)
             -- Buffer-local override (true/false) has highest priority
             -- nil -> inherit global setting
@@ -33,13 +36,7 @@ return {
                return
             end
 
-            -- Conform format options: synchronous formatting with a timeout,
-            -- falling back to LSP if no formatter is available
-            return {
-               async = false,
-               timeout_ms = 500,
-               lsp_format = "fallback",
-            }
+            return { timeout_ms = 500 }
          end,
       })
    end,

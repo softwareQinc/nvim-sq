@@ -3,11 +3,11 @@
 local M = {}
 
 M = {
-   opt = {
+   o = {
       expandtab = true,
-      shiftwidth = 4,
-      softtabstop = 4,
       tabstop = 4,
+      shiftwidth = 0, -- follow tabstop
+      softtabstop = -1, -- follow shiftwidth
 
       cursorline = true,
       number = true,
@@ -36,16 +36,10 @@ M = {
 
       termguicolors = true,
       undofile = true,
+      updatetime = 250,
 
-      listchars = { -- special characters
-         -- eol = "⏎",
-         -- space = "␣",
-         tab = ">-",
-         trail = "⋅",
-         nbsp = "~",
-         extends = ">",
-         precedes = "<",
-      },
+      -- special characters (eol = "⏎", space = "␣", etc.)
+      listchars = "tab:>-,trail:⋅,nbsp:~,extends:>,precedes:<",
       list = true, -- show special characters
 
       -- ignorecase = true,
@@ -61,8 +55,8 @@ M = {
 
 -- Improved Neovim's `ripgrep` defaults for `:grep`, if available
 if vim.fn.executable("rg") == 1 then
-   vim.opt.grepprg = "rg --vimgrep --smart-case --hidden"
-   vim.opt.grepformat = "%f:%l:%c:%m"
+   vim.o.grepprg = "rg --vimgrep --smart-case --hidden"
+   vim.o.grepformat = "%f:%l:%c:%m"
 end
 
 return M
