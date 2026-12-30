@@ -9,10 +9,11 @@ return {
    ---@module 'oil'
    ---@type oil.SetupOpts
    opts = {
-      silence_scp_warning = true, -- disable scp warnings
       default_file_explorer = false, -- retain native directory browser
+      silence_scp_warning = true, -- disable scp warnings
       view_options = {
          show_hidden = true,
       },
+      watch_for_changes = true,
    },
 }
