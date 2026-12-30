@@ -5,7 +5,6 @@ return {
    version = "*",
    ft = { "haskell", "lhaskell", "cabal", "cabalproject" },
    config = function()
-      require("telescope").load_extension("ht")
       local grp = vim.api.nvim_create_augroup("Haskell-tools", { clear = true })
       vim.api.nvim_create_autocmd("LspAttach", {
          group = grp,
