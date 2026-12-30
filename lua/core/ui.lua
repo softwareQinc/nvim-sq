@@ -34,7 +34,7 @@ function M.set_light_scheme(color_scheme)
    state.color_toggle_current.light_scheme_set = true
    state.color_toggle_current.dark_scheme_set = false
 
-   vim.opt.background = "light"
+   vim.o.background = "light"
    vim.api.nvim_set_hl(0, "SignColumn", { link = "Normal", default = false })
 end
 
@@ -67,7 +67,7 @@ function M.set_dark_scheme(color_scheme)
    state.color_toggle_current.light_scheme_set = false
    state.color_toggle_current.dark_scheme_set = true
 
-   vim.opt.background = "dark"
+   vim.o.background = "dark"
    vim.api.nvim_set_hl(0, "SignColumn", { link = "Normal", default = false })
 end
 
@@ -144,30 +144,40 @@ end
 --- Apply or remove background transparency
 ---@param transparent boolean Whether transparency should be enabled
 function M.set_background_transparency(transparent)
+   local colorscheme = vim.g.colors_name
+
    if not transparent then
-      -- Restore color scheme safely
-      vim.cmd.colorscheme(vim.g.colors_name)
+      -- Restore color scheme
+      vim.cmd.colorscheme(colorscheme or "default")
       return
    end
+
    -- Set background to transparent while preserving other attributes
    local transparency_elements = {
+      "CursorLineNr",
+      "Directory",
       "EndOfBuffer",
       "FloatBorder",
+      "FoldColumn",
+      "LineNr",
       "Normal",
       "NormalFloat",
       "NormalNC",
       "SignColumn",
       "WinBar",
       "WinBarNC",
+      "WinSeparator",
    }
+
    for _, group in ipairs(transparency_elements) do
-      local hl = vim.api.nvim_get_hl(0, { name = group, link = false })
-      hl.bg = nil
-      hl.ctermbg = nil
-      -- FIXME: Workaround for `gruvbox` NormalFloat bug causing transparency
-      -- in Tree-sitter context
-      local skip = (vim.g.colors_name == "gruvbox" and group == "NormalFloat")
+      -- FIXME: Preserve floating window backgrounds for gruvbox and vscode
+      local skip = group == "NormalFloat"
+         and (colorscheme == "gruvbox" or colorscheme == "vscode")
+
       if not skip then
+         local hl = vim.api.nvim_get_hl(0, { name = group, link = false })
+         hl.bg = nil
+         hl.ctermbg = nil
          vim.api.nvim_set_hl(0, group, hl --[[@as vim.api.keyset.highlight]])
       end
    end
