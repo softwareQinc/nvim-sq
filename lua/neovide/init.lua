@@ -22,11 +22,22 @@ util.map_all_keys(keymaps, { silent = true })
 -- vim.cmd.set("guifont=JetBrainsMono\\ Nerd\\ Font:h16")
 
 ------------------------------------------------------------------------------
--- Enable copy/paste shortcuts on Mac, expect to be fixed in future versions
+-- Enable copy/paste shortcuts on Mac
 -- https://neovide.dev/faq.html#how-can-i-use-cmd-ccmd-v-to-copy-and-paste
-vim.keymap.set("n", "<D-s>", ":w<CR>") -- Save
-vim.keymap.set("v", "<D-c>", '"+y') -- Copy
-vim.keymap.set("n", "<D-v>", '"+P') -- Paste Normal mode
-vim.keymap.set("v", "<D-v>", '"+P') -- Paste Visual mode
-vim.keymap.set("c", "<D-v>", "<C-R>+") -- Paste Command mode
-vim.keymap.set("i", "<D-v>", "<C-R>+") -- Paste Insert mode
+local function save()
+   vim.cmd.write()
+end
+local function copy()
+   vim.cmd([[normal! "+y]])
+end
+local function paste()
+   vim.api.nvim_paste(vim.fn.getreg("+"), true, -1)
+end
+vim.keymap.set({ "n", "i", "v" }, "<D-s>", save, { desc = "Save" })
+vim.keymap.set("v", "<D-c>", copy, { silent = true, desc = "Copy" })
+vim.keymap.set(
+   { "n", "i", "v", "c", "t" },
+   "<D-v>",
+   paste,
+   { silent = true, desc = "Paste" }
+)

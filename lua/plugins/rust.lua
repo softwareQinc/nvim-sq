@@ -38,7 +38,7 @@ return {
             local grp = vim.api.nvim_create_augroup("Crates", { clear = true })
             vim.api.nvim_create_autocmd("FileType", {
                group = grp,
-               pattern = "toml",
+               pattern = { "toml" },
                desc = "Keymaps Rust crates.nvim (buffer-local)",
                callback =
                   ---@param ev vim.api.keyset.create_autocmd.callback_args
