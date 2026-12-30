@@ -11,7 +11,7 @@ return {
    opts = {
       filesystem = {
          hijack_netrw_behavior = "disabled", -- retain native directory browser
-         use_libuv_file_watcher = true, -- automatic refresh on external fs changesa
+         use_libuv_file_watcher = true, -- automatic refresh on external fs changes
       },
    },
 }
