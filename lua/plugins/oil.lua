@@ -14,6 +14,6 @@ return {
       view_options = {
          show_hidden = true,
       },
-      watch_for_changes = true,
+      watch_for_changes = true, -- automatic refresh on external fs changes
    },
 }
