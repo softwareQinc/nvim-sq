@@ -3,49 +3,31 @@
 ---@class NeovideKeymaps
 local M = {}
 
-------------------------------------------------------------------------------
 -- Scale fonts up and down with <Command>= and <Command>-, respectively
 local increment = 0.1
-local decrement = -increment
-local cmd_font_increase = ":lua require('neovide.util').neovide_scale("
-   .. increment
-   .. ")<CR>"
-local cmd_font_decrease = ":lua require('neovide.util').neovide_scale("
-   .. decrement
-   .. ")<CR>"
-M.scale = {
-   n = {
-      ["<D-=>"] = {
-         cmd_font_increase,
-         { desc = "Increase font size" },
-      },
-      ["<D-->"] = {
-         cmd_font_decrease,
-         { desc = "Decrease font size" },
-      },
+
+local scale_keymaps = {
+   ["<D-=>"] = {
+      function()
+         require("neovide.util").neovide_scale(increment)
+      end,
+      { desc = "Increase font size" },
    },
-   i = {
-      ["<D-=>"] = {
-         "<C-o>" .. cmd_font_increase,
-         { desc = "Increase font size" },
-      },
-      ["<D-->"] = {
-         "<C-o>" .. cmd_font_decrease,
-         { desc = "Decrease font size" },
-      },
-   },
-   v = {
-      ["<D-=>"] = {
-         "<ESC>" .. cmd_font_increase .. "gv",
-         { desc = "Increase font size" },
-      },
-      ["<D-->"] = {
-         "<ESC>" .. cmd_font_decrease .. "gv",
-         { desc = "Decrease font size" },
-      },
+   ["<D-->"] = {
+      function()
+         require("neovide.util").neovide_scale(-increment)
+      end,
+      { desc = "Decrease font size" },
    },
 }
 
+M.scale = {
+   n = scale_keymaps,
+   i = scale_keymaps,
+   v = scale_keymaps,
+}
+
+-- Set background transparency
 M.background_transparency = {
    n = {
       ["<leader>br"] = {
